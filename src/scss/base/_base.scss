@@ -53,15 +53,15 @@ video, img{
 }
 
 .amo-main{
-    height: 100vh;
-    clip-path: polygon(40% 100%, 60% 100%, 60% 100%, 40% 100%);
+    height: auto;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
 }
 
 .bg-dark-wood{
-    background-image: url('../images/dark-wood.jpg');
+    background-image: url('../images/dark-wood.webp');
     background-repeat: no-repeat;
     background-size: cover;
-    background-attachment: fixed;
+    background-position: center;
     background-color: $dark;
     position: relative;
     &::before{

@@ -8,12 +8,17 @@
   },
   "scripts": {
     "start": "parcel src/*.html",
-    "build": "parcel build src/*.html"
+    "build": "rm -rf dist && parcel build src/*.html --no-source-maps"
   },
   "author": "Enkhtuvshin",
   "license": "MIT",
   "dependencies": {
+    "gsap": "^3.9.1",
     "locomotive-scroll": "^4.1.4",
     "swiper": "^8.0.7"
+  },
+  "devDependencies": {
+    "@parcel/transformer-sass": "^2.16.4",
+    "parcel": "^2.12.0"
   }
 }

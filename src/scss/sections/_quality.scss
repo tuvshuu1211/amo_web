@@ -18,9 +18,10 @@
     }
     .quality-image{
         min-height: 40vh;
+        height: 40vh;
         width: 100%;
-        background-size: cover;
-        background-repeat: no-repeat;
+        display: block;
+        object-fit: cover;
     }
     .block-content{
         width: 100%;
@@ -29,6 +30,7 @@
     @media(min-width: 768px){
         .quality-image{
             min-height: 80vh;
+            height: 80vh;
             width: 100%;
         }
         .block-content{
@@ -47,15 +49,25 @@
     .material-image{
         height: 40vh;
         width: 100%;
-        background-position: center center;
         position: relative;
         z-index: 0;
+        overflow: hidden;
+        img{
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center center;
+        }
         &::after{
             content: '';
             position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             background-color: rgba($dark, $alpha: .3);
+            pointer-events: none;
         }
     }
     @media(min-width: $breakpoint-md){

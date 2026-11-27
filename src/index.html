@@ -1,23 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Amosign Design — Mongolian handcrafted luxury kitchens and bespoke furniture.">
     <title>Amosign Design</title>
+    <link rel="icon" type="image/png" href="./images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="icon" type="image/x-icon" href="./images/favicon.png">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./scss/font.css" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;600;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css" />
-
-    <script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
+    <link rel="preload" as="image" href="./images/poster_image.webp" fetchpriority="high" type="image/webp">
+    <link rel="preload" as="font" href="./scss/font/NewYork.woff" type="font/woff" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Montserrat:wght@200;300;400;600&family=Poppins:wght@200;300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./scss/style.scss">
 </head>
 <body>
-    <div id="preloader">
+    <div id="preloader" aria-hidden="true">
         <div class="main-logo">
             <svg width="307" height="309" viewBox="0 0 307 309" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <g clip-path="url(#clip0_7_28)">
@@ -32,12 +29,10 @@
                 <rect width="307" height="309" fill="white"/>
                 </clipPath>
                 </defs>
-                </svg>
-                
+            </svg>
         </div>
     </div>
 
-    
     <main class="amo-main smooth-scroll" data-scroll-container>
         <div id="amoMenu">
             <div class="amoMenu-wrapper">
@@ -55,8 +50,8 @@
             <div class="container">
                 <div class="navbar">
                     <div class="navbar-items">
-                        <a href="tel:+976 8000 7655" class="navbar-link btn__hoverable">contact</a>
-                        <div class="navbar-toggle">
+                        <a href="tel:+97680007655" class="navbar-link btn__hoverable">contact</a>
+                        <div class="navbar-toggle" role="button" tabindex="0" aria-label="Toggle navigation menu">
                             <span></span>
                             <span></span>
                             <span></span>
@@ -70,15 +65,15 @@
                 <div class="container">
                 <div class="hero__content-wrapper">
                         <div class="logo-wrapper">
-                            <img src="./images/logo.svg" alt="">
+                            <img src="./images/logo.svg" alt="Amosign logo" width="307" height="309">
                         </div>
                         <div class="inner-content" data-scroll-speed="2" data-scroll>
                             <div class="contact-information">
                                 <p>+976 8000 7655</p>
                                 <p>info@amodesign.com</p>
                                 <ul class="social-links">
-                                    <li><a href="https://www.instagram.com/amosignfurniture/" target="_blank">IG</a></li>
-                                    <li><a href="https://www.facebook.com/amosignfurniture" target="_blank">FB</a></li>
+                                    <li><a href="https://www.instagram.com/amosignfurniture/" target="_blank" rel="noopener noreferrer">IG</a></li>
+                                    <li><a href="https://www.facebook.com/amosignfurniture" target="_blank" rel="noopener noreferrer">FB</a></li>
                                 </ul>
                             </div>
                             <div class="line"></div>
@@ -88,15 +83,25 @@
                 </div>
             </div>
             <div class="header-background">
-                <video class="video" muted="" playsinline="" loop="" autoplay="" poster="./images/poster_image.jpg" data-source="https://player.vimeo.com/progressive_redirect/playback/671094717/rendition/1080p/1080p.mp4?loc=external&amp;signature=fd76da276f3bc4ba9833b959463cf41312e714e52e8c5b0039bfaf2518bb2293" data-resp-source="https://player.vimeo.com/progressive_redirect/playback/671094583/rendition/360p/360p.mp4?loc=external&amp;signature=e32a64fab77e607bf38aef9a337fa1e796219abcdbaff8d46a83021edaba97ff"><source type="video/mp4" src="https://player.vimeo.com/progressive_redirect/playback/671094717/rendition/1080p/1080p.mp4?loc=external&amp;signature=fd76da276f3bc4ba9833b959463cf41312e714e52e8c5b0039bfaf2518bb2293"></video>
+                <video
+                    class="video"
+                    width="1280"
+                    height="720"
+                    muted
+                    playsinline
+                    loop
+                    preload="none"
+                    poster="./images/poster_image.webp"
+                    data-source="https://player.vimeo.com/progressive_redirect/playback/671094717/rendition/1080p/1080p.mp4?loc=external&amp;signature=fd76da276f3bc4ba9833b959463cf41312e714e52e8c5b0039bfaf2518bb2293"
+                    data-resp-source="https://player.vimeo.com/progressive_redirect/playback/671094583/rendition/360p/360p.mp4?loc=external&amp;signature=e32a64fab77e607bf38aef9a337fa1e796219abcdbaff8d46a83021edaba97ff"
+                ></video>
             </div>
         </header>
 
-        <section class="about-section about bg-dark-wood" id="about" data-scroll-section  data-scroll-id="about">
+        <section class="about-section about bg-dark-wood" id="about" data-scroll-section data-scroll-id="about">
             <div class="container">
                 <div class="about-content" data-scroll>
                     <div class="about-content-wrapper block-content-large">
-                        <!-- <p>Amosign is a new and <span>unique kitchen concept</span> that fuses bold designs with high quality materials. The <span>steel frame</span>, solid aluminium fronts and <span>glass worktop</span>, are individually processed, hand finished and coloured. The dark black steel surfaces contrast with mesmerising <span>illuminated ambient onyx</span> panels.</p> -->
                         <p> <span>Amosign</span> бол <span>зоримог дизайныг өндөр чанартай  </span> материалтай хослуулан шинэ бөгөөд өвөрмөц тавилгыг үйлдвэрлдэгээрээ <span>бусдаас ялгаатай</span> юм. </p>
                         <p>Сэтгэлээр нэгдсэн <span>15 жилийн туршлагтай</span> баг хамт олон таны амьдрах орчинд тохирсон цорын ганц тавилгыг <span>евро Е0, Е1 стандартын</span> хүний биед хор нөлөөгүй Австрын Еgger болон kronospan хавтангаар урлаж хийх болно.</p>
                         <p>Манай компаны <span>бүтээгдэхүүн хөгжүүлэлтийн</span> баг нь эцэс төгсгөлгүй өөрчлөлтийг бий болгож дэлхийн өнцөг булан бүрээс хамгийн үзэсгэлэнтэй мөн чанартай материалыг оруулж ирэн таны мөрөөдийн тавилгыг бодит болгохын төлөө ажилсаар байна. </p>
@@ -105,59 +110,53 @@
             </div>
         </section>
 
-        <section class="gallery" style="padding:0" id="gallery" data-scroll-section  data-scroll-id="gallery">
-            <!-- Slider main container -->
+        <section class="gallery" style="padding:0" id="gallery" data-scroll-section data-scroll-id="gallery">
             <div class="container">
-
                 <div class="amosign-huge-slider swiper">
-                    <!-- Additional required wrapper -->
                     <div class="swiper-wrapper">
-                    <!-- Slides -->
-                    <div class="swiper-slide">
-                        <div class="gallery-image" style="background-image: url('./images/slider/slider-1.jpg');"></div>
+                        <div class="swiper-slide">
+                            <img class="gallery-image" src="./images/slider/slider-1.webp" alt="Amosign kitchen gallery 1" width="1440" height="791" loading="lazy" decoding="async">
+                        </div>
+                        <div class="swiper-slide">
+                            <img class="gallery-image" src="./images/slider/slider-2.webp" alt="Amosign kitchen gallery 2" width="1440" height="807" loading="lazy" decoding="async">
+                        </div>
+                        <div class="swiper-slide">
+                            <img class="gallery-image" src="./images/slider/slider-3.webp" alt="Amosign kitchen gallery 3" width="1440" height="790" loading="lazy" decoding="async">
+                        </div>
+                        <div class="swiper-slide">
+                            <img class="gallery-image" src="./images/slider/slider-4.webp" alt="Amosign kitchen gallery 4" width="1440" height="791" loading="lazy" decoding="async">
+                        </div>
+                        <div class="swiper-slide">
+                            <img class="gallery-image" src="./images/slider/slider-5.webp" alt="Amosign kitchen gallery 5" width="1440" height="790" loading="lazy" decoding="async">
+                        </div>
                     </div>
-                    <div class="swiper-slide">
-                        <div class="gallery-image" style="background-image: url('./images/slider/slider-2.jpg');"></div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="gallery-image" style="background-image: url('./images/slider/slider-3.jpg');"></div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="gallery-image" style="background-image: url('./images/slider/slider-4.jpg');"></div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="gallery-image" style="background-image: url('./images/slider/slider-5.jpg');"></div>
-                    </div>
-                    </div>
-                    <!-- If we need pagination -->
                     <div class="swiper-pagination"></div>
-                
-                    <!-- If we need navigation buttons -->
                     <div class="swiper-button-prev"></div>
                     <div class="swiper-button-next"></div>
                 </div>
             </div>
         </section>
 
-        <section class="about-section about bg-dark-wood" id="craftmanship" data-scroll-section  data-scroll-id="crafmanship">
+        <section class="about-section about bg-dark-wood" id="craftmanship" data-scroll-section data-scroll-id="crafmanship">
             <div class="container">
                 <div class="about-block">
                     <div class="grid-columns grid-4" data-scroll>
                         <div class="col" data-scroll-speed="1" data-scroll>
-                            <div class="about-image" style="background-image: url('./images/cm-1.png');"> </div>
+                            <img class="about-image" src="./images/cm-1.webp" alt="Mongolian craftsmanship detail 1" width="800" height="1200" loading="lazy" decoding="async">
                         </div>
                         <div class="col" data-scroll-speed="4" data-scroll>
-                            <div class="about-image" style="background-image: url('./images/cm-2.png');"> </div>
+                            <img class="about-image" src="./images/cm-2.webp" alt="Mongolian craftsmanship detail 2" width="800" height="903" loading="lazy" decoding="async">
                         </div>
                         <div class="col about-block-title" data-scroll-speed="1" data-scroll>
-                            <div class="block-content" >
+                            <div class="block-content">
                                 <h2 class="text-primary">Mongolian craftsmanship</h2>
                                 <p>Amosign-д бид хил хязгаарыг давж хайрцагнаас гадуур сэтгэн загвараа боловсруулж гар аргаар хийгддэг нарын хийцлэлүүдийг тавилгатаа тусгаж  хийдэг нь бидны бусдаас ялгарах бас нэг давуу тал юм. </p>
                             </div>
                         </div>
+                    </div>
                 </div>
             </div>
-            <div class="circleAnim">
+            <div class="circleAnim" aria-hidden="true">
                 <div class="circleAnim__wrapper">
                     <svg width="404" height="396" viewBox="0 0 404 396" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g clip-path="url(#clip0_24_2)">
@@ -179,7 +178,7 @@
                         <path d="M231.3 394.1C225.3 394.9 220.2 392.5 217.4 387.4L221.7 386.8C223.6 389.9 226.8 391.4 230.9 390.9C236.7 390.1 240.5 385.4 239.6 378.6C238.7 371.9 233.8 368.2 228 369C224 369.5 221.3 371.8 220.2 375.3L215.9 375.9C217.3 370.3 221.6 366.7 227.6 365.9C235.3 364.9 242.2 369.9 243.3 378.2C244.3 386.4 239 393.1 231.3 394.1Z" fill="white"/>
                         <path d="M182.7 378.9L196.8 380.1L197.9 367.5L201.5 367.8L199.1 395.6L195.5 395.3L196.5 383.1L182.4 381.9L181.4 394.1L177.8 393.8L180.2 366L183.8 366.3L182.7 378.9Z" fill="white"/>
                         <path d="M138.2 383.7L134.8 382.4L144.5 356.3L147.9 357.6L138.2 383.7Z" fill="white"/>
-                        <g class="logo"> 
+                        <g class="logo">
                             <path d="M123.6 346.2C128.5 348.9 130.5 353.5 128.3 357.6L124.9 355.7C125.8 353.6 125.5 350.7 122.1 348.9C119 347.2 116.2 347.9 115 350.3C111.4 356.9 126.9 360 121.9 369C119.7 373 114.9 374 110.1 371.3C105.4 368.7 103.8 364.5 105.5 360.6L109 362.5C108.3 364.3 108.8 367 111.8 368.6C114.4 370.1 117.2 369.9 118.7 367.3C122.2 361 106.8 357.7 111.8 348.6C113.5 345.2 118.3 343.3 123.6 346.2Z" fill="white"/>
                             <path d="M44.5 254.6L47.7 261.4L38.3 265.8C45 264.8 50.6 266.6 53.6 273.1C56.2 278.6 56.1 285.2 51.7 288.3C45.4 292.6 39.5 290.5 34.9 286.3C31.8 289.9 22.6 291.7 18.3 282.7C15.7 277.1 15.9 269.9 24.1 266L40.7 258.2C43 257.1 43.8 256.2 44 254.9C44.2 254.8 44.5 254.6 44.5 254.6ZM34.4 285.7C31.4 282.7 29 278.9 27.5 275.8C26.8 274.3 26.4 272.8 26.2 271.5L25.7 271.7C20.6 274.1 17.1 278.2 19.3 283C22.2 289 29.9 290.3 34.4 285.7ZM37.1 266.4L26.8 271.2C26.8 271.6 27.1 273.4 28.1 275.5C31.5 282.8 39.8 291 50.2 282.6C53.4 280 53.8 275.1 52 271.9C49 266.2 42.6 265.4 37.1 266.4Z" fill="#FEF6C6"/>
                             <path d="M32.8 192.7C32.9 192.7 33.3 192.6 33.3 192.6L34.5 201.6C34.5 201.6 34.1 201.6 34 201.7C33.2 200.7 31.9 200.5 29.5 201C27.1 201.6 14.9 204.4 11.1 205.3C5.70001 206.6 -0.299986 209.6 1.80001 215.2C4.20001 221.7 15.7 221.1 23.4 220.1L32 218.9C34.6 218.5 35.6 217.9 36.1 216.7C36.2 216.7 36.6 216.6 36.6 216.6L37.8 225.6C37.8 225.6 37.4 225.7 37.3 225.7C36.5 224.7 35.3 224.3 32.8 224.7L14.2 227.3C8.60001 228 3.00001 231.4 4.90001 237C7.60001 245 22.9 243.3 29.2 242.4L35.2 241.6C37.8 241.2 38.8 240.5 39.3 239.3C39.4 239.3 39.8 239.2 39.8 239.2L41.1 248.3C41.1 248.3 40.7 248.4 40.6 248.4C39.8 247.4 38.6 247 36 247.3L11.2 250.7C8.60001 251.1 7.90001 251.4 7.90001 252.9C7.80001 252.9 7.40001 253 7.40001 253L4.80001 246.3L4.70001 245.8L21 243.6C13.1 243.9 4.30001 242.8 3.10001 234C2.30001 228.4 6.50001 222.9 14.5 221.4L15.3 221.2C8.10001 221.3 1.10001 219.5 0.100014 212.1C-0.699986 206.3 3.10001 201.6 11.5 199.5C18.5 197.7 26.1 196 28.8 195.3C31.4 194.7 32.3 193.9 32.8 192.7Z" fill="#FEF6C6"/>
@@ -197,75 +196,58 @@
                         <rect width="403.3" height="395.6" fill="white"/>
                         </clipPath>
                         </defs>
-                        </svg>
-                        
+                    </svg>
                 </div>
             </div>
         </section>
 
-        <section class="section-quality bg-dark-wood" id="quality" data-scroll-section  data-scroll-id="quality">
+        <section class="section-quality bg-dark-wood" id="quality" data-scroll-section data-scroll-id="quality">
             <div class="container">
-                <h2 class="section-heading" 
-                    data-scroll-speed="1" 
+                <h2 class="section-heading"
+                    data-scroll-speed="1"
                     data-scroll>
                     <span>Amosign's</span> Recent Projects
                 </h2>
-                
+
                 <div class="quality-content m-b-100">
                     <div class="grid-columns grid-2">
                         <div class="col" data-scroll data-scroll-speed="0">
-                            <div class="quality-image min-60vh" style="background-image: url('./images/kitchen-image/11.webp');"></div>
+                            <img class="quality-image min-60vh" src="./images/kitchen-image/11.webp" alt="Amosign kitchen produced in Mongolia" width="1000" height="750" loading="lazy" decoding="async">
                             <div class="block-content">
                                 <h2 class="text-primary m-t-80">Produced in Mongolia</h2>
                                 <p>Гал тогоо бол таны гэрийн чухал орон зай бөгөөд бидний урласан амосигн гал тогоо нь таны энэ орон зайд төгс зохицсон мөн танай гэрийг чимэх гол хэсэг байх болно гэдэгт бид итгэлтэй байна. Интериор, Зураг төсөл, барилгын ажил нь Amosign-тай салшгүй холбоотой байдаг ийм ч учраас бид хувь хүн нэгж байгуулгуудад мэргэжлийн зөвлөгөө өгөх цогц үйлчилгээ үзүүлдэг. Евро болон ази брэндүүдийн талаар судалгаа хийж суралцан мэдлэгээ дээшлүүлж байна. </p>
                             </div>
                         </div>
                         <div class="col" data-scroll data-scroll-speed="3">
-                            <div class="quality-image" style="background-image: url('./images/kitchen-image/9.webp');"></div>
+                            <img class="quality-image" src="./images/kitchen-image/9.webp" alt="Amosign bespoke kitchen interior" width="1000" height="800" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
-                
+
                 <br>
                 <div class="material-content m-t-100">
-                    <div data-scroll data-scroll-speed="0"  class="material-image bg-cover" style="background-image: url('./images/quality.png');"></div>
-                    <h2 class="section-heading" 
-                    data-scroll-speed="2" 
+                    <div data-scroll data-scroll-speed="0" class="material-image bg-cover">
+                        <img src="./images/quality.webp" alt="Amosign brand quality materials" width="1280" height="780" loading="lazy" decoding="async">
+                    </div>
+                    <h2 class="section-heading"
+                    data-scroll-speed="2"
                     data-scroll
                     style="margin-top: -15vh; margin-bottom: 20vh; z-index:1"
                     >
                         <span>Brand</span> Quality
-                </h2>
+                    </h2>
                 </div>
-
-                <!-- <div class="quality-content">
-                    <div class="grid-columns grid-2">
-                        <div class="col" data-scroll data-scroll-speed="3">
-                            <div class="quality-image" style="background-image: url('./images/kitchen-image/1.webp');"></div>
-                        </div>
-
-                        <div class="col" data-scroll data-scroll-speed="0">
-                            <div class="quality-image min-60vh" style="background-image: url('./images/kitchen-image/eyecatch-1.jpg');"></div>
-                            <div class="block-content">
-                                <h2 class="text-primary m-t-80">Eyecatcher</h2>
-                                <p>Гал тогоо бол таны гэрийн чухал орон зай бөгөөд бидний урласан амосигн гал тогоо нь таны энэ орон зайд төгс зохицсон мөн танай гэрийг чимэх гол хэсэг байх болно гэдэгт бид итгэлтэй байна. 
-                                </p>
-                            </div>
-                        </div>
-                        
-                    </div>
-                </div> -->
 
                 <div class="partners" id="partners">
                     <div class="partner-slider swiper">
                         <div class="swiper-wrapper">
-                            <div class="swiper-slide"><img src="./images/partner/partner-1.svg" alt=""></div>
-                            <div class="swiper-slide"><img src="./images/partner/partner-2.svg" alt=""></div>
-                            <div class="swiper-slide"><img src="./images/partner/partner-3.svg" alt=""></div>
-                            <div class="swiper-slide"><img src="./images/partner/partner-4.svg" alt=""></div>
-                            <div class="swiper-slide"><img src="./images/partner/partner-5.svg" alt=""></div>
-                            <div class="swiper-slide"><img src="./images/partner/partner-6.svg" alt=""></div>
-                            <div class="swiper-slide"><img src="./images/partner/partner-7.svg" alt=""></div>
+                            <div class="swiper-slide"><img src="./images/partner/partner-1.svg" alt="Partner 1" width="160" height="60" loading="lazy" decoding="async"></div>
+                            <div class="swiper-slide"><img src="./images/partner/partner-2.svg" alt="Partner 2" width="160" height="60" loading="lazy" decoding="async"></div>
+                            <div class="swiper-slide"><img src="./images/partner/partner-3.svg" alt="Partner 3" width="160" height="60" loading="lazy" decoding="async"></div>
+                            <div class="swiper-slide"><img src="./images/partner/partner-4.svg" alt="Partner 4" width="160" height="60" loading="lazy" decoding="async"></div>
+                            <div class="swiper-slide"><img src="./images/partner/partner-5.svg" alt="Partner 5" width="160" height="60" loading="lazy" decoding="async"></div>
+                            <div class="swiper-slide"><img src="./images/partner/partner-6.svg" alt="Partner 6" width="160" height="60" loading="lazy" decoding="async"></div>
+                            <div class="swiper-slide"><img src="./images/partner/partner-7.svg" alt="Partner 7" width="160" height="60" loading="lazy" decoding="async"></div>
                         </div>
                     </div>
                 </div>
@@ -279,13 +261,13 @@
                     </div>
                     <div class="clearfix"></div>
                     <div class="contact-wrapper">
-                        <a href="tel:+976 8000 7655" class="btn btn-circle btn__hoverable">
+                        <a href="tel:+97680007655" class="btn btn-circle btn__hoverable">
                             Contact
                         </a>
-                        <div class="circleAnim">
+                        <div class="circleAnim" aria-hidden="true">
                             <div class="circleAnim__wrapper">
                                 <svg width="404" height="396" viewBox="0 0 404 396" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <g clip-path="url(#clip0_24_2)">
+                                    <g clip-path="url(#clip0_24_2_contact)">
                                     <path d="M208.1 0L227 1.1L226.8 4.1L219.2 3.6L217.7 28.5L214.1 28.3L215.6 3.4L207.9 3L208.1 0Z" fill="white"/>
                                     <path d="M258 23L244.3 19.5L241.1 31.7L237.6 30.8L244.6 3.79999L248.1 4.69999L245 16.5L258.7 20L261.8 8.09999L265.3 8.99999L258.3 36L254.8 35.1L258 23Z" fill="white"/>
                                     <path d="M295.7 25.2L285.4 20.3L281.4 28.7L290.6 33L289.3 35.7L280.1 31.4L276 40.1L286.3 45L285 47.7L271.4 41.3L283.4 16.1L297 22.5L295.7 25.2Z" fill="white"/>
@@ -304,7 +286,7 @@
                                     <path d="M231.3 394.1C225.3 394.9 220.2 392.5 217.4 387.4L221.7 386.8C223.6 389.9 226.8 391.4 230.9 390.9C236.7 390.1 240.5 385.4 239.6 378.6C238.7 371.9 233.8 368.2 228 369C224 369.5 221.3 371.8 220.2 375.3L215.9 375.9C217.3 370.3 221.6 366.7 227.6 365.9C235.3 364.9 242.2 369.9 243.3 378.2C244.3 386.4 239 393.1 231.3 394.1Z" fill="white"/>
                                     <path d="M182.7 378.9L196.8 380.1L197.9 367.5L201.5 367.8L199.1 395.6L195.5 395.3L196.5 383.1L182.4 381.9L181.4 394.1L177.8 393.8L180.2 366L183.8 366.3L182.7 378.9Z" fill="white"/>
                                     <path d="M138.2 383.7L134.8 382.4L144.5 356.3L147.9 357.6L138.2 383.7Z" fill="white"/>
-                                    <g class="logo"> 
+                                    <g class="logo">
                                         <path d="M123.6 346.2C128.5 348.9 130.5 353.5 128.3 357.6L124.9 355.7C125.8 353.6 125.5 350.7 122.1 348.9C119 347.2 116.2 347.9 115 350.3C111.4 356.9 126.9 360 121.9 369C119.7 373 114.9 374 110.1 371.3C105.4 368.7 103.8 364.5 105.5 360.6L109 362.5C108.3 364.3 108.8 367 111.8 368.6C114.4 370.1 117.2 369.9 118.7 367.3C122.2 361 106.8 357.7 111.8 348.6C113.5 345.2 118.3 343.3 123.6 346.2Z" fill="white"/>
                                         <path d="M44.5 254.6L47.7 261.4L38.3 265.8C45 264.8 50.6 266.6 53.6 273.1C56.2 278.6 56.1 285.2 51.7 288.3C45.4 292.6 39.5 290.5 34.9 286.3C31.8 289.9 22.6 291.7 18.3 282.7C15.7 277.1 15.9 269.9 24.1 266L40.7 258.2C43 257.1 43.8 256.2 44 254.9C44.2 254.8 44.5 254.6 44.5 254.6ZM34.4 285.7C31.4 282.7 29 278.9 27.5 275.8C26.8 274.3 26.4 272.8 26.2 271.5L25.7 271.7C20.6 274.1 17.1 278.2 19.3 283C22.2 289 29.9 290.3 34.4 285.7ZM37.1 266.4L26.8 271.2C26.8 271.6 27.1 273.4 28.1 275.5C31.5 282.8 39.8 291 50.2 282.6C53.4 280 53.8 275.1 52 271.9C49 266.2 42.6 265.4 37.1 266.4Z" fill="#FEF6C6"/>
                                         <path d="M32.8 192.7C32.9 192.7 33.3 192.6 33.3 192.6L34.5 201.6C34.5 201.6 34.1 201.6 34 201.7C33.2 200.7 31.9 200.5 29.5 201C27.1 201.6 14.9 204.4 11.1 205.3C5.70001 206.6 -0.299986 209.6 1.80001 215.2C4.20001 221.7 15.7 221.1 23.4 220.1L32 218.9C34.6 218.5 35.6 217.9 36.1 216.7C36.2 216.7 36.6 216.6 36.6 216.6L37.8 225.6C37.8 225.6 37.4 225.7 37.3 225.7C36.5 224.7 35.3 224.3 32.8 224.7L14.2 227.3C8.60001 228 3.00001 231.4 4.90001 237C7.60001 245 22.9 243.3 29.2 242.4L35.2 241.6C37.8 241.2 38.8 240.5 39.3 239.3C39.4 239.3 39.8 239.2 39.8 239.2L41.1 248.3C41.1 248.3 40.7 248.4 40.6 248.4C39.8 247.4 38.6 247 36 247.3L11.2 250.7C8.60001 251.1 7.90001 251.4 7.90001 252.9C7.80001 252.9 7.40001 253 7.40001 253L4.80001 246.3L4.70001 245.8L21 243.6C13.1 243.9 4.30001 242.8 3.10001 234C2.30001 228.4 6.50001 222.9 14.5 221.4L15.3 221.2C8.10001 221.3 1.10001 219.5 0.100014 212.1C-0.699986 206.3 3.10001 201.6 11.5 199.5C18.5 197.7 26.1 196 28.8 195.3C31.4 194.7 32.3 193.9 32.8 192.7Z" fill="#FEF6C6"/>
@@ -318,12 +300,11 @@
                                     <path d="M69.1 331.7C73.2421 331.7 76.6 328.342 76.6 324.2C76.6 320.058 73.2421 316.7 69.1 316.7C64.9579 316.7 61.6 320.058 61.6 324.2C61.6 328.342 64.9579 331.7 69.1 331.7Z" fill="white"/>
                                     </g>
                                     <defs>
-                                    <clipPath id="clip0_24_2">
+                                    <clipPath id="clip0_24_2_contact">
                                     <rect width="403.3" height="395.6" fill="white"/>
                                     </clipPath>
                                     </defs>
-                                    </svg>
-                                    
+                                </svg>
                             </div>
                         </div>
                     </div>
@@ -331,42 +312,36 @@
                 <div class="clearfix"></div>
                 <div class="footer-slider swiper">
                     <div class="swiper-wrapper">
-                        <div class="swiper-slide"><img src="./images/kitchen-image/1.webp" alt=""></div>
-                        <div class="swiper-slide"><img src="./images/kitchen-image/2.webp" alt=""></div>
-                        <div class="swiper-slide"><img src="./images/kitchen-image/3.webp" alt=""></div>
-                        <div class="swiper-slide"><img src="./images/kitchen-image/4.webp" alt=""></div>
-                        <div class="swiper-slide"><img src="./images/kitchen-image/5.webp" alt=""></div>
-                        <div class="swiper-slide"><img src="./images/kitchen-image/6.webp" alt=""></div>
-                        <div class="swiper-slide"><img src="./images/kitchen-image/7.webp" alt=""></div>
-                        <div class="swiper-slide"><img src="./images/kitchen-image/8.webp" alt=""></div>
-                        <div class="swiper-slide"><img src="./images/kitchen-image/9.webp" alt=""></div>
+                        <div class="swiper-slide"><img src="./images/kitchen-image/1.webp" alt="Amosign kitchen 1" width="1000" height="800" loading="lazy" decoding="async"></div>
+                        <div class="swiper-slide"><img src="./images/kitchen-image/2.webp" alt="Amosign kitchen 2" width="800" height="1000" loading="lazy" decoding="async"></div>
+                        <div class="swiper-slide"><img src="./images/kitchen-image/3.webp" alt="Amosign kitchen 3" width="800" height="640" loading="lazy" decoding="async"></div>
+                        <div class="swiper-slide"><img src="./images/kitchen-image/4.webp" alt="Amosign kitchen 4" width="800" height="1000" loading="lazy" decoding="async"></div>
+                        <div class="swiper-slide"><img src="./images/kitchen-image/5.webp" alt="Amosign kitchen 5" width="800" height="640" loading="lazy" decoding="async"></div>
+                        <div class="swiper-slide"><img src="./images/kitchen-image/6.webp" alt="Amosign kitchen 6" width="800" height="640" loading="lazy" decoding="async"></div>
+                        <div class="swiper-slide"><img src="./images/kitchen-image/7.webp" alt="Amosign kitchen 7" width="800" height="450" loading="lazy" decoding="async"></div>
+                        <div class="swiper-slide"><img src="./images/kitchen-image/8.webp" alt="Amosign kitchen 8" width="800" height="640" loading="lazy" decoding="async"></div>
+                        <div class="swiper-slide"><img src="./images/kitchen-image/9.webp" alt="Amosign kitchen 9" width="1000" height="800" loading="lazy" decoding="async"></div>
                     </div>
                 </div>
                 <footer>
                     <div class="footer-wrapper">
                         <div class="copyright">
-                            © Amosign kitchen <span id="year"></span> 
+                            © Amosign kitchen <span id="year"></span>
                         </div>
                         <div class="social">
                             <ul>
-                                <li><a href="https://www.instagram.com/amosignfurniture/" target="_blank">IG</a></li>
-                                <li><a href="https://www.facebook.com/amosignfurniture" target="_blank">FB</a></li>
+                                <li><a href="https://www.instagram.com/amosignfurniture/" target="_blank" rel="noopener noreferrer">IG</a></li>
+                                <li><a href="https://www.facebook.com/amosignfurniture" target="_blank" rel="noopener noreferrer">FB</a></li>
                             </ul>
                         </div>
                         <div class="developer">
-                            Developed by <a href="https://www.instagram.com/enk_bay/" target="_blank">Enk</a>
+                            Developed by <a href="https://www.instagram.com/enk_bay/" target="_blank" rel="noopener noreferrer">Enk</a>
                         </div>
-                        <script>
-                            let date = new Date;
-                            let year = date.getFullYear()
-                            document.getElementById('year').innerHTML = year
-                        </script>
                     </div>
                 </footer>
             </div>
         </section>
     </main>
-    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
     <script type="module" src="./app.js"></script>
 </body>
 </html>
