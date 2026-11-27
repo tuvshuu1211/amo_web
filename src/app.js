@@ -66,22 +66,11 @@ locoScroll.on('scroll', (args) => {
   }
 });
 
-// Fast, non-blocking hero intro (runs on DOM ready, never waits for window.onload)
+// Fast, non-blocking preloader + hero intro (runs on DOM ready, never waits for window.onload)
+const amoMain = document.querySelector('.amo-main');
 const preloader = document.querySelector('#preloader');
-const startHeroIntro = () => {
-  if (preloader) {
-    preloader.style.display = 'none';
-  }
-  if (prefersReducedMotion) {
-    ScrollTrigger.refresh();
-    return;
-  }
 
-  gsap.set('.hero__content .logo-wrapper', { rotate: 20, opacity: 0 });
-  gsap.set('.hero__content .line', { scaleX: 0, transformOrigin: 'left top' });
-  gsap.set('.hero__content .contact-information', { x: '-3%', opacity: 0 });
-  gsap.set('.hero__content .hero-text', { x: '-3%', opacity: 0 });
-
+const introStart = () => {
   const introTL = gsap.timeline();
   introTL
     .to('.hero__content .logo-wrapper', { rotate: 0, opacity: 1, ease: 'power2.out', duration: 0.9 }, 0)
@@ -89,12 +78,55 @@ const startHeroIntro = () => {
     .to(
       '.hero__content .contact-information',
       { x: 0, opacity: 1, ease: 'power4.out', duration: 0.7, onComplete: () => ScrollTrigger.refresh() },
-      0.2
+      0.25
     )
-    .to('.hero__content .hero-text', { x: 0, opacity: 1, ease: 'power4.out', duration: 0.7 }, 0.2);
+    .to('.hero__content .hero-text', { x: 0, opacity: 1, ease: 'power4.out', duration: 0.7 }, 0.25);
 };
 
-requestAnimationFrame(startHeroIntro);
+const startPreloadIntro = () => {
+  if (prefersReducedMotion) {
+    if (preloader) preloader.style.display = 'none';
+    if (amoMain) {
+      amoMain.style.height = 'auto';
+      amoMain.style.clipPath = 'none';
+    }
+    ScrollTrigger.refresh();
+    return;
+  }
+
+  gsap.set('.hero__content .logo-wrapper', { rotate: 45, opacity: 0 });
+  gsap.set('.hero__content .line', { scaleX: 0, transformOrigin: 'left top' });
+  gsap.set('.hero__content .contact-information', { x: '-5%', opacity: 0 });
+  gsap.set('.hero__content .hero-text', { x: '-5%', opacity: 0 });
+
+  const preloadTL = gsap.timeline();
+  preloadTL
+    .to(amoMain, {
+      clipPath: 'polygon(40% 20%, 60% 20%, 60% 80%, 40% 80%)',
+      ease: 'expo.inOut',
+      duration: 0.75,
+    })
+    .to(
+      amoMain,
+      {
+        clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+        ease: 'expo.inOut',
+        duration: 0.75,
+        onStart: () => {
+          if (amoMain) amoMain.style.height = 'auto';
+          introStart();
+        },
+        onComplete: () => {
+          if (preloader) preloader.style.display = 'none';
+          locoScroll.update();
+          ScrollTrigger.refresh();
+        },
+      },
+      '-=0.15'
+    );
+};
+
+requestAnimationFrame(startPreloadIntro);
 
 // Responsive & motion-aware hero background video loading
 const initHeroVideo = () => {
