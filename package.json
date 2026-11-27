@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "parcel src/*.html",
-    "build": "rm -rf dist && parcel build src/*.html --no-source-maps"
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && parcel build src/*.html --no-source-maps"
   },
   "author": "Enkhtuvshin",
   "license": "MIT",
