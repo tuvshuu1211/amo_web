@@ -54,7 +54,9 @@ video, img{
 
 .amo-main{
     height: 100vh;
+    overflow: hidden;
     clip-path: polygon(40% 100%, 60% 100%, 60% 100%, 40% 100%);
+    will-change: clip-path;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -63,7 +65,9 @@ video, img{
     }
     .amo-main{
         height: auto;
+        overflow: visible;
         clip-path: none;
+        will-change: auto;
     }
 }
 

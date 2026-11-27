@@ -66,67 +66,22 @@ locoScroll.on('scroll', (args) => {
   }
 });
 
-// Fast, non-blocking preloader + hero intro (runs on DOM ready, never waits for window.onload)
+// Smooth, non-blocking preloader + hero intro (runs on DOM ready, never waits for window.onload)
 const amoMain = document.querySelector('.amo-main');
 const preloader = document.querySelector('#preloader');
 
 const introStart = () => {
   const introTL = gsap.timeline();
   introTL
-    .to('.hero__content .logo-wrapper', { rotate: 0, opacity: 1, ease: 'power2.out', duration: 0.9 }, 0)
-    .to('.hero__content .line', { scaleX: 1, ease: 'power4.inOut', duration: 0.9 }, 0)
+    .to('.hero__content .logo-wrapper', { rotate: 0, opacity: 1, ease: 'power2.out', duration: 1.1 }, 0)
+    .to('.hero__content .line', { scaleX: 1, ease: 'power4.inOut', duration: 1.1 }, 0)
     .to(
       '.hero__content .contact-information',
-      { x: 0, opacity: 1, ease: 'power4.out', duration: 0.7, onComplete: () => ScrollTrigger.refresh() },
-      0.25
+      { x: 0, opacity: 1, ease: 'power4.out', duration: 0.85, onComplete: () => ScrollTrigger.refresh() },
+      0.3
     )
-    .to('.hero__content .hero-text', { x: 0, opacity: 1, ease: 'power4.out', duration: 0.7 }, 0.25);
+    .to('.hero__content .hero-text', { x: 0, opacity: 1, ease: 'power4.out', duration: 0.85 }, 0.3);
 };
-
-const startPreloadIntro = () => {
-  if (prefersReducedMotion) {
-    if (preloader) preloader.style.display = 'none';
-    if (amoMain) {
-      amoMain.style.height = 'auto';
-      amoMain.style.clipPath = 'none';
-    }
-    ScrollTrigger.refresh();
-    return;
-  }
-
-  gsap.set('.hero__content .logo-wrapper', { rotate: 45, opacity: 0 });
-  gsap.set('.hero__content .line', { scaleX: 0, transformOrigin: 'left top' });
-  gsap.set('.hero__content .contact-information', { x: '-5%', opacity: 0 });
-  gsap.set('.hero__content .hero-text', { x: '-5%', opacity: 0 });
-
-  const preloadTL = gsap.timeline();
-  preloadTL
-    .to(amoMain, {
-      clipPath: 'polygon(40% 20%, 60% 20%, 60% 80%, 40% 80%)',
-      ease: 'expo.inOut',
-      duration: 0.75,
-    })
-    .to(
-      amoMain,
-      {
-        clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
-        ease: 'expo.inOut',
-        duration: 0.75,
-        onStart: () => {
-          if (amoMain) amoMain.style.height = 'auto';
-          introStart();
-        },
-        onComplete: () => {
-          if (preloader) preloader.style.display = 'none';
-          locoScroll.update();
-          ScrollTrigger.refresh();
-        },
-      },
-      '-=0.15'
-    );
-};
-
-requestAnimationFrame(startPreloadIntro);
 
 // Responsive & motion-aware hero background video loading
 const initHeroVideo = () => {
@@ -187,12 +142,55 @@ const initHeroVideo = () => {
   });
 };
 
-// Defer video network request until after initial paint so it never competes with LCP poster
-if ('requestIdleCallback' in window) {
-  requestIdleCallback(initHeroVideo, { timeout: 1500 });
-} else {
-  setTimeout(initHeroVideo, 300);
-}
+const finishPreload = () => {
+  if (amoMain) {
+    amoMain.style.height = 'auto';
+    amoMain.style.overflow = '';
+    amoMain.style.clipPath = 'none';
+    amoMain.style.willChange = 'auto';
+  }
+  if (preloader) preloader.style.display = 'none';
+  locoScroll.update();
+  ScrollTrigger.refresh();
+  // Start video after curtain completes so decoding never drops intro frames
+  initHeroVideo();
+};
+
+const startPreloadIntro = () => {
+  if (prefersReducedMotion) {
+    finishPreload();
+    return;
+  }
+
+  gsap.set('.hero__content .logo-wrapper', { rotate: 45, opacity: 0 });
+  gsap.set('.hero__content .line', { scaleX: 0, transformOrigin: 'left top' });
+  gsap.set('.hero__content .contact-information', { x: '-5%', opacity: 0 });
+  gsap.set('.hero__content .hero-text', { x: '-5%', opacity: 0 });
+
+  const preloadTL = gsap.timeline();
+  preloadTL
+    .to(amoMain, {
+      clipPath: 'polygon(40% 20%, 60% 20%, 60% 80%, 40% 80%)',
+      ease: 'expo.inOut',
+      duration: 1.1,
+    })
+    .to(
+      amoMain,
+      {
+        clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+        ease: 'expo.inOut',
+        duration: 1.1,
+        onComplete: finishPreload,
+      },
+      '-=0.2'
+    )
+    .add(introStart, '-=0.35');
+};
+
+// Wait two frames after initial JS setup so first paint is settled before animating
+requestAnimationFrame(() => {
+  requestAnimationFrame(startPreloadIntro);
+});
 
 // Navigation menu
 const burgerMenu = document.querySelector('.navbar-toggle');
