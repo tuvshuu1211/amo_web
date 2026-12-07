@@ -24,3 +24,35 @@
                 }
     }
 }
+
+// Messenger товч (баруун доод буланд байнга харагдана)
+.messenger-fab{
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 3000;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .75rem 1.1rem;
+    border-radius: 999px;
+    background: $primary;
+    color: $dark;
+    font-family: 'Poppins', 'Montserrat', sans-serif;
+    font-size: .95rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+    transition: transform .2s ease;
+    &:hover{
+        transform: translateY(-2px);
+    }
+    @media (max-width: 576px){
+        right: 16px;
+        bottom: 16px;
+        padding: .7rem .9rem;
+        span{
+            display: none;
+        }
+    }
+}
